@@ -10,7 +10,7 @@ SERVICE="agent-workbench"
 log() { printf '\n[agent] %s\n' "$*"; }
 
 if [ "$(id -u)" -ne 0 ]; then
-  echo "Run with sudo: curl -fsSL https://raw.githubusercontent.com/ii-leon/agent-workbench/main/install.sh | sudo sh" >&2
+  echo "Run with sudo: curl -fsSL -H "Accept: application/vnd.github.raw+json" https://api.github.com/repos/ii-leon/agent-workbench/contents/install.sh?ref=main | sudo sh" >&2
   exit 1
 fi
 

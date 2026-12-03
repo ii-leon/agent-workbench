@@ -7,7 +7,7 @@
 بعد رفع المستودع على GitHub:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ii-leon/agent-workbench/main/install.sh | sudo sh
+curl -fsSL -H "Accept: application/vnd.github.raw+json" https://api.github.com/repos/ii-leon/agent-workbench/contents/install.sh?ref=main | sudo sh
 ```
 
 السكربت يثبّت Node.js 22 وDocker/Compose وChromium الخاص بـ Playwright، يبني صورة `agent-sandbox:multilang`، يبني المشروع، ينشئ `.env` من `.env.example` و`data/` فارغين، ثم ينشئ خدمة systemd `agent-workbench`.
