@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google OAuth</title>
+<script>
+(function(){
+  var theme = 'system';
+  try {
+    var stored = localStorage.getItem('aw-theme');
+    if (stored === 'light' || stored === 'dark' || stored === 'system') theme = stored;
+  } catch (error) {}
+  var dark = theme === 'dark' || (theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+})();
+</script>
+<style>
+  :root{color-scheme:light}
+  :root[data-theme='dark']{color-scheme:dark;--bg:#101116;--card:#16171c;--line:#30333b;--fg:#eceef2;--muted:#c2c5cc;--shadow:0 8px 28px rgba(0,0,0,.4);--ok:#75a8d4;--bad:#ff8f8c;--button:#8bb8df;--button-fg:#0b1d2d}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg,#f8fafc);color:var(--fg,#0f172a);display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px}
+  .card{max-width:420px;background:var(--card,#fff);border:1px solid var(--line,#e6e8f0);border-radius:14px;padding:28px;box-shadow:var(--shadow,0 8px 28px rgba(15,23,42,.08));text-align:center}
+  h1{font-size:18px;margin:0 0 10px}
+  p{font-size:13px;line-height:1.7;color:var(--muted,#475569);margin:0}
+  .ok{color:var(--ok,#3d5a73)}.bad{color:var(--bad,#b91c1c)}
+  button{margin-top:18px;border:0;border-radius:8px;background:var(--button,#2563eb);color:var(--button-fg,#fff);padding:9px 16px;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 id="title">Completing connection…</h1>
+  <p id="message">Do not close this window.</p>
+  <button id="closeBtn" hidden>Close</button>
+</div>
+<script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var state = params.get('state') || '';
+  var code = params.get('code') || '';
+  var error = params.get('error') || '';
+  var title = document.getElementById('title');
+  var message = document.getElementById('message');
+  var closeBtn = document.getElementById('closeBtn');
+
+  function done(ok, text) {
+    title.textContent = ok ? 'Approved' : 'Connection failed';
+    title.className = ok ? 'ok' : 'bad';
+    message.textContent = text;
+    closeBtn.hidden = false;
+    closeBtn.addEventListener('click', function(){ window.close(); });
+    setTimeout(function(){ window.close(); }, 1200);
+  }
+
+  try {
+    if (error || !code || !state) {
+      done(false, error || 'Google did not return an authorization code.');
+      return;
+    }
+    localStorage.setItem('aw.oauth.gmail.callback', JSON.stringify({ state: state, code: code }));
+    done(true, 'You can return to Agent Workbench.');
+  } catch (e) {
+    done(false, 'Could not save the authorization result in this browser.');
+  }
+})();
+</script>
+</body>
+</html>

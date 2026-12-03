@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms of Service · systembot.cyou</title>
+  <script>
+    (function () {
+      var theme = 'system';
+      try {
+        var stored = localStorage.getItem('aw-theme');
+        if (stored === 'light' || stored === 'dark' || stored === 'system') theme = stored;
+      } catch (error) {}
+      var dark = theme === 'dark' || (theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    :root[data-theme='dark'] { color-scheme: dark; --bg: #101116; --fg: #eceef2; --link: #8bb8df; }
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.8; color: var(--fg, #1a1a1a); background: var(--bg, #fff); }
+    h1 { font-size: 24px; } h2 { font-size: 17px; margin-top: 28px; }
+    a { color: var(--link, #1558d6); }
+  </style>
+</head>
+<body>
+  <h1>Terms of Service · systembot.cyou</h1>
+  <p>Last updated: November 20, 2026</p>
+
+  <h2>Acceptable use</h2>
+  <p>Use this application at your own risk. Do not use mail tools to access accounts you do not own, send unsolicited messages, or for any unlawful purpose or purpose that violates Google's terms.</p>
+
+  <h2>Permissions</h2>
+  <p>Gmail connection is optional. You grant permissions from Google's consent screen and can revoke them at any time from Google account permissions or from inside the application.</p>
+
+  <h2>Limitation of liability</h2>
+  <p>The application is provided as-is, without warranties. You are responsible for reviewing any content or action suggested by the tools before approving it.</p>
+
+  <h2>Contact</h2>
+  <p>Questions: <a href="mailto:proq.sas@gmail.com">proq.sas@gmail.com</a></p>
+  <p><a href="/privacy.html">Privacy Policy</a></p>
+</body>
+</html>

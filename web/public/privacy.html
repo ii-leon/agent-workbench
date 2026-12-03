@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy · systembot.cyou</title>
+  <script>
+    (function () {
+      var theme = 'system';
+      try {
+        var stored = localStorage.getItem('aw-theme');
+        if (stored === 'light' || stored === 'dark' || stored === 'system') theme = stored;
+      } catch (error) {}
+      var dark = theme === 'dark' || (theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    :root[data-theme='dark'] { color-scheme: dark; --bg: #101116; --fg: #eceef2; --link: #8bb8df; --code-bg: #1d1f24; --code-fg: #e3eaf2; }
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.8; color: var(--fg, #1a1a1a); background: var(--bg, #fff); }
+    h1 { font-size: 24px; } h2 { font-size: 17px; margin-top: 28px; }
+    a { color: var(--link, #1558d6); }
+    code { padding: 1px 4px; border-radius: 4px; background: var(--code-bg, #f1f5f9); color: var(--code-fg, inherit); }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy · systembot.cyou</h1>
+  <p>Last updated: November 20, 2026</p>
+
+  <h2>What we access</h2>
+  <p>When you click Connect, we request Gmail read-only and modify scopes (<code>gmail.readonly</code> and <code>gmail.modify</code>) to enable mail tools inside the assistant. We do not request send access.</p>
+
+  <h2>How data is used</h2>
+  <p>The access token granted by Google is used only to perform actions you request in the conversation, such as listing messages or reading a specific message. We do not share your data with third parties, sell it, or use it for advertising.</p>
+
+  <h2>Where data is stored</h2>
+  <p>The access token is stored locally on this application's server in a permission-restricted file and is not visible to other users. The token is never sent to your browser; all queries run server-side.</p>
+
+  <h2>How to revoke access</h2>
+  <p>You can remove the connection in the app using Clear in Gmail settings, or revoke the app's access from your Google account permissions page at any time.</p>
+
+  <h2>Contact</h2>
+  <p>Questions: <a href="mailto:proq.sas@gmail.com">proq.sas@gmail.com</a></p>
+  <p><a href="/terms.html">Terms of Service</a></p>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          var stored = window.localStorage.getItem('aw-theme');
+          if (stored === 'light' || stored === 'dark' || stored === 'midnight' || stored === 'system') theme = stored;
+        } catch (error) {}
+        var resolved = theme === 'midnight'
+          ? 'midnight'
+          : theme === 'dark' || (theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+            ? 'dark'
+            : 'light';
+        document.documentElement.dataset.theme = resolved;
+        document.documentElement.style.colorScheme = resolved === 'light' ? 'light' : 'dark';
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute('content', resolved === 'light' ? '#f2f1ee' : resolved === 'midnight' ? '#0d0b12' : '#0a0a0b');
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='32%25' cy='26%25'%3E%3Cstop offset='0' stop-color='%23F7F7F7'/%3E%3Cstop offset='.5' stop-color='%23F4F4F4'/%3E%3Cstop offset='1' stop-color='%239A9A9A'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3Crect x='11' y='11' width='3.4' height='10' rx='1.7' fill='%23050505'/%3E%3Crect x='17.6' y='11' width='3.4' height='10' rx='1.7' fill='%23050505'/%3E%3C/svg%3E" />
+    <title>Agent — Autonomous Workspace Assistant</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+node_modules
+dist
+data/*.json
+data/auth-secret
+data/users/
+.env
+*.log
+.DS_Store
+AGENT_ORB_REDESIGN.md
