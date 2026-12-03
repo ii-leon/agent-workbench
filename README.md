@@ -14,22 +14,6 @@ curl -fsSL https://raw.githubusercontent.com/ii-leon/agent-workbench/main/instal
 
 بعد التثبيت: `http://localhost:3001`. أول حساب يسجّل يصبح Admin. لا ترفع `.env` أو `data/` إلى GitHub.
 
-## رفع التحديثات بسرعة
-
-من داخل مجلد المشروع:
-
-```bash
-./push.sh "وصف التحديث"
-```
-
-أو:
-
-```bash
-npm run push -- "وصف التحديث"
-```
-
-السكربت يعمل `pull --rebase` ثم يضيف كل التغييرات ويعمل commit ويدفع إلى `origin/main`. إذا لم يوجد تغييرات لن يفعل شيئًا.
-
 ## تشغيل يدوي
 
 ```bash
@@ -59,4 +43,4 @@ systemctl restart agent-workbench
 
 ## ملاحظة أمنية
 
-إذا ظهر أي token في محادثة أو سجل، ألغِه وأنشئ واحدًا جديدًا بصلاحية `Contents: Read and write` فقط على هذا المستودع.
+لا تضع التوكن داخل مجلد المشروع. إذا ظهر أي token في محادثة أو سجل، ألغِه وأنشئ واحدًا جديدًا بصلاحية `Contents: Read and write` فقط على هذا المستودع.

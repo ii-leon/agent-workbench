@@ -7,3 +7,7 @@ data/users/
 *.log
 .DS_Store
 AGENT_ORB_REDESIGN.md
+github-token
+git-askpass
+.gh-token
+*.token
