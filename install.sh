@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/bin/sh
+set -eu
 
 REPO_URL="https://github.com/ii-leon/agent-workbench.git"
 BRANCH="main"
@@ -26,11 +26,11 @@ export DEBIAN_FRONTEND=noninteractive
 
 log "Installing base packages"
 apt-get update -y
-FONT_PACKAGES=(fonts-noto-core)
+FONT_PACKAGES="fonts-noto-core"
 if apt-cache show fonts-noto-arabic >/dev/null 2>&1; then
-  FONT_PACKAGES+=(fonts-noto-arabic)
+  FONT_PACKAGES="$FONT_PACKAGES fonts-noto-arabic"
 fi
-apt-get install -y --no-install-recommends ca-certificates curl gnupg git jq xz-utils "${FONT_PACKAGES[@]}"
+apt-get install -y --no-install-recommends ca-certificates curl gnupg git jq xz-utils $FONT_PACKAGES
 
 log "Installing Node.js 22"
 install -d -m 0755 /etc/apt/keyrings
